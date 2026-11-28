@@ -121,3 +121,6 @@ with open("/etc/default/grub","w") as f:
 # 临时文件目录 (占用磁盘空间, 重启清空)
 echo "D /home/${USER}/tmp 1777 root root -" | sudo tee /etc/tmpfiles.d/mytmp.conf
 sudo systemd-tmpfiles --create
+
+# 主机名
+sudo hostnamectl set-hostname archlinux

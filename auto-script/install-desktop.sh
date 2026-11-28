@@ -213,3 +213,7 @@ sudo pacman -S --noconfirm --needed yazi # 一个终端文件管理器
 sed -i '/Mod+Shift+P { power-off-monitors; }/a \
 \
     Mod+E hotkey-overlay-title="Open the file manager." { spawn "kitty" "-e" "yazi"; }' .config/niri/config.kdl
+
+# Polkit 的图形认证代理
+sudo pacman -S --noconfirm --needed polkit-gnome
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"

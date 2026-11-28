@@ -34,6 +34,7 @@ else
 fi
 
 # 格式化加密分区并设置密码
+cryptsetup luksErase "$LUKS_PART" # 确保清除原有数据
 cryptsetup luksFormat "$LUKS_PART"
 cryptsetup open "$LUKS_PART" cryptroot
 

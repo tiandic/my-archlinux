@@ -83,6 +83,21 @@ stow waybar
 stow niri
 stow fctix5-rime
 
+# firefox
+sudo pacman -S --need --noconfirm firefox firefox-i18n-zh-cn wget
+
+firefox &
+pid=$!
+sleep 5
+kill $pid
+base="$HOME/.config/mozilla/firefox"
+d=$(awk -F= '/^\[Install/{f=1} f&&/^Default=/{print $2; exit}' "$base/profiles.ini")
+cd "$base/$d"
+wget https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js
+curl -fsSL https://raw.githubusercontent.com/tiandic/my-archlinux/main/data/firefox/chrome.7z -o chrome.7z
+7z x chrome.7z
+rm chrome.7z
+
 # 配置 Win键 打开 rofi
 yay -S --noconfirm --needed keyd
 echo "# /etc/keyd/default.conf

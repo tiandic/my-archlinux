@@ -237,3 +237,7 @@ sudo systemd-tmpfiles --create
 
 # 主机名
 sudo hostnamectl set-hostname archlinux
+
+# 关闭 BootNext
+echo 'GRUB_DISABLE_BOOTNEXT=true' | sudo tee -a /etc/default/grub
+sudo grub-mkconfig -o /boot/grub/grub.cfg

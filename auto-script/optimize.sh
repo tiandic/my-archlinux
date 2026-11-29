@@ -9,7 +9,7 @@ sudo cp -r grub/plana /boot/grub/themes/
 sudo sed -n 's#GRUB_THEME=.*#GRUB_THEME="/boot/grub/themes/plana/theme.txt"#' /etc/default/grub
 
 # plymouth 主题
-sudo yay -S --noconfirm plymouth-git
+yay -S --noconfirm plymouth-git
 sudo python3 -c '
 with open("/etc/mkinitcpio.conf") as f:
     lines=f.readlines()

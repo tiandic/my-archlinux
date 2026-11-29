@@ -6,7 +6,7 @@ git clone http://github.com/tiandic/plana-themes
 # grub 主题
 cd plana-themes
 sudo cp -r grub/plana /boot/grub/themes/
-sudo sed -n 's#GRUB_THEME=.*#GRUB_THEME="/boot/grub/themes/plana/theme.txt"#' /etc/default/grub
+sudo sed -i 's|^#GRUB_THEME=.*|GRUB_THEME="/boot/grub/themes/plana/theme.txt"|' /etc/default/grub
 
 # plymouth 主题
 yay -S --noconfirm plymouth-git
@@ -34,12 +34,13 @@ sudo cp -r plymouth/plana /usr/share/plymouth/themes/
 sudo plymouth-set-default-theme -R plana
 
 # sddm 主题
-sudo pacman -S --need sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg 7zip
+sudo pacman -S --need --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg 7zip
 7z x sddm/plana/Backgrounds/plana.7z.001 -osddm/plana/Backgrounds/
 sudo cp sddm/plana/Fonts/NotoSansMono-VariableFont_wdth,wght.ttf /usr/share/fonts/ # 安装字体
 sudo cp -r sddm/plana /usr/share/sddm/themes
 echo "[Theme]
 Current=plana" | sudo tee /etc/sddm.conf
+[ -d /etc/sddm.conf.d ] || sudo mkdir /etc/sddm.conf.d
 echo "[General]
 InputMethod=qtvirtualkeyboard" | sudo tee /etc/sddm.conf.d/virtualkbd.conf
 
@@ -69,7 +70,10 @@ done
 
 [ -e ~/.zshrc ] && mv ~/.zshrc "~/.zshrc.$(date +"%Y-%m-%d_%H:%M.%S").bak"
 
-yay -S td-fcitx5-rime-git
+yay -S --need --noconfirm td-fcitx5-rime-git
+sudo pacman -S --need --noconfirm stow zsh
+
+chsh -s /bin/zsh
 
 stow kitty
 stow rofi

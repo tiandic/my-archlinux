@@ -139,9 +139,9 @@ echo "[General]
 InputMethod=qtvirtualkeyboard" | sudo tee /etc/sddm.conf.d/virtualkbd.conf
 
 # 壁纸
-mkdir -p ~/Wallpapers/
+mkdir -p $HOME/Wallpapers/
 fname=plana-wallpaper.png
-[ -f "~/Wallpapers/$fname" ] && fname=plana-wallpaper.$(uuidgen).png
+[ -f "$HOME/Wallpapers/$fname" ] && fname=plana-wallpaper.$(uuidgen).png
 cp wallpaper.png "$HOME/Wallpapers/$fname"
 waypaper --wallpaper "$HOME/Wallpapers/$fname"
 
@@ -162,7 +162,7 @@ cd ~/dotfiles
 
 back_config() {
   local name="$1"
-  [ -e "~/.config/${name}" ] && mv "~/.config/${name}" "~/.config/.${name}.$(date +'%Y-%m-%d_%H:%M.%S').bak"
+  [ -e "$HOME/.config/${name}" ] && mv "$HOME/.config/${name}" "$HOME/.config/.${name}.$(date +'%Y-%m-%d_%H:%M.%S').bak"
 }
 
 yay -S --needed --noconfirm td-fcitx5-rime-git
@@ -173,7 +173,7 @@ for n in "niri" "rofi" "waybar" "kitty" "nvim"; do
   stow "$n"
 done
 
-[ -e ~/.zshrc ] && mv ~/.zshrc "~/.zshrc.$(date +"%Y-%m-%d_%H:%M.%S").bak"
+[ -e ~/.zshrc ] && mv ~/.zshrc "$HOME/.zshrc.$(date +"%Y-%m-%d_%H:%M.%S").bak"
 chsh -s /bin/zsh
 stow zsh
 stow fctix5-rime

@@ -75,14 +75,6 @@ Before=initrd.target
 ExecStart=/etc/systemd/system/plymouth-luks-unlock-fail-hint.sh
 [Install]
 WantedBy=initrd.target
-```
-```
-# /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf
-[Service]
-ExecStartPost=/bin/sh -c 'plymouth display-message --text="cryptsetup: %I set up successfully"'
-[Unit]
-Wants=plymouth-luks-unlock-fail-hint.service
-After=plymouth-luks-unlock-fail-hint.service
 EOF
 
 sudo tee > /dev/null /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf << 'EOF'
@@ -94,6 +86,7 @@ ExecStartPost=/bin/sh -c 'plymouth display-message --text="cryptsetup: %I set up
 Wants=plymouth-luks-unlock-fail-hint.service
 After=plymouth-luks-unlock-fail-hint.service
 EOF
+
 sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf)#' /etc/mkinitcpio.conf
 sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-luks-unlock-fail-hint.service)#' /etc/mkinitcpio.conf
 sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-luks-unlock-fail-hint.sh )#' /etc/mkinitcpio.conf

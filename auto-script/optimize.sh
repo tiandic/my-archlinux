@@ -166,7 +166,7 @@ back_config() {
 }
 
 yay -S --needed --noconfirm td-fcitx5-rime-git
-sudo pacman -S --needed --noconfirm stow zsh
+sudo pacman -S --needed --noconfirm stow zsh nvim
 
 for n in "niri" "rofi" "waybar" "kitty" "nvim"; do
   back_config "$n"

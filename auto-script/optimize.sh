@@ -128,7 +128,7 @@ sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-wait-for-shutdo
 sudo mkinitcpio -P
 
 # sddm 主题
-sudo pacman -S --need --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg 7zip
+sudo pacman -S --needed --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg 7zip
 7z x sddm/plana/Backgrounds/plana.7z.001 -osddm/plana/Backgrounds/
 sudo cp sddm/plana/Fonts/NotoSansMono-VariableFont_wdth,wght.ttf /usr/share/fonts/ # 安装字体
 sudo cp -r sddm/plana /usr/share/sddm/themes
@@ -165,8 +165,8 @@ back_config() {
   [ -e "~/.config/${name}" ] && mv "~/.config/${name}" "~/.config/.${name}.$(date +'%Y-%m-%d_%H:%M.%S').bak"
 }
 
-yay -S --need --noconfirm td-fcitx5-rime-git
-sudo pacman -S --need --noconfirm stow zsh
+yay -S --needed --noconfirm td-fcitx5-rime-git
+sudo pacman -S --needed --noconfirm stow zsh
 
 for n in "niri" "rofi" "waybar" "kitty" "nvim"; do
   back_config "$n"
@@ -179,7 +179,7 @@ stow zsh
 stow fctix5-rime
 
 # firefox
-sudo pacman -S --need --noconfirm firefox firefox-i18n-zh-cn wget
+sudo pacman -S --needed --noconfirm firefox firefox-i18n-zh-cn wget
 
 firefox &
 pid=$!

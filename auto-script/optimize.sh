@@ -138,6 +138,13 @@ Current=plana" | sudo tee /etc/sddm.conf
 echo "[General]
 InputMethod=qtvirtualkeyboard" | sudo tee /etc/sddm.conf.d/virtualkbd.conf
 
+# 壁纸
+mkdir -p ~/Wallpapers/
+fname=plana-wallpaper.png
+[ -f "~/Wallpapers/$fname" ] && fname=plana-wallpaper.$(uuidgen).png
+cp wallpaper.png "$HOME/Wallpapers/$fname"
+waypaper --wallpaper "$HOME/Wallpapers/$fname"
+
 # fcitx5 主题
 cp -r fcitx5/OriDark "$HOME/.local/share/fcitx5/themes/"
 echo "Please manually choose a theme."

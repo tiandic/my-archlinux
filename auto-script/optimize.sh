@@ -10,6 +10,7 @@ sudo sed -i 's|^#GRUB_THEME=.*|GRUB_THEME="/boot/grub/themes/plana/theme.txt"|' 
 
 # plymouth 主题
 yay -S --noconfirm plymouth-git
+sed -i '/^GRUB_CMDLINE_LINUX=/ s/\(.*\)"/\1 splash"/' /etc/default/grub
 sudo python3 -c '
 with open("/etc/mkinitcpio.conf") as f:
     lines=f.readlines()

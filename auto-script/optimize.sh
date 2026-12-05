@@ -34,6 +34,70 @@ with open("/etc/mkinitcpio.conf","w") as f:
 sudo cp -r plymouth/plana /usr/share/plymouth/themes/
 sudo plymouth-set-default-theme -R plana
 
+# 添加LUKS解密成功与失败的提示
+sudo mkdir -p /etc/systemd/system/systemd-cryptsetup@.service.d
+sudo tee > /dev/null /etc/systemd/system/plymouth-luks-unlock-fail-hint.sh << 'EOF'
+#!/bin/sh
+# /etc/systemd/system/plymouth-luks-unlock-fail-hint.sh
+
+is_delete=1
+while true ; do
+    for FILE in /run/systemd/ask-password/ask.* ; do
+        # If it appears again after deletion, it means the unlock has failed.
+        if [ -f "$FILE" ] && [ $is_delete -eq 0 ] && grep -q "Please enter passphrase for disk" "$FILE" ; then
+            echo "unlock FAILED"
+            plymouth display-message --text="cryptsetup: unlock FAILED"
+            is_delete=1
+        fi
+        # Wait for its ask file to appear until it is deleted
+        if [ -f "$FILE" ] && grep -q "Please enter passphrase for disk" "$FILE" ; then
+            echo "found ask file!"
+            echo "$FILE"
+            while [ -f "$FILE" ] ; do
+                sleep 0.1
+            done
+            echo "ask file delete!"
+            is_delete=0
+        fi
+    done
+    sleep 0.1
+done
+EOF
+
+sudo tee > /dev/null /etc/systemd/system/plymouth-luks-unlock-fail-hint.service << 'EOF'
+# /etc/systemd/system/plymouth-luks-unlock-fail-hint.service
+
+[Unit]
+DefaultDependencies=no
+Before=initrd.target
+[Service]
+ExecStart=/etc/systemd/system/plymouth-luks-unlock-fail-hint.sh
+[Install]
+WantedBy=initrd.target
+```
+```
+# /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf
+[Service]
+ExecStartPost=/bin/sh -c 'plymouth display-message --text="cryptsetup: %I set up successfully"'
+[Unit]
+Wants=plymouth-luks-unlock-fail-hint.service
+After=plymouth-luks-unlock-fail-hint.service
+EOF
+
+sudo tee > /dev/null /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf << 'EOF'
+# /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf
+
+[Service]
+ExecStartPost=/bin/sh -c 'plymouth display-message --text="cryptsetup: %I set up successfully"'
+[Unit]
+Wants=plymouth-luks-unlock-fail-hint.service
+After=plymouth-luks-unlock-fail-hint.service
+EOF
+sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/systemd-cryptsetup@.service.d/plymouth-luks-unlock-success-hint.conf)#' /etc/mkinitcpio.conf
+sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-luks-unlock-fail-hint.service)#' /etc/mkinitcpio.conf
+sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-luks-unlock-fail-hint.sh )#' /etc/mkinitcpio.conf
+sudo mkinitcpio -P
+
 # sddm 主题
 sudo pacman -S --need --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg 7zip
 7z x sddm/plana/Backgrounds/plana.7z.001 -osddm/plana/Backgrounds/

@@ -98,6 +98,35 @@ sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-luks-unlock-fai
 sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-luks-unlock-fail-hint.sh )#' /etc/mkinitcpio.conf
 sudo mkinitcpio -P
 
+echo "[Unit]
+Description=Wait for the Plymouth boot animation to finish
+Before=plymouth-quit.service display-manager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sleep 12
+
+[Install]
+WantedBy=plymouth-start.service" | sudo tee /etc/systemd/system/plymouth-wait-for-boot-animation.service
+sudo systemctl enable plymouth-wait-for-boot-animation.service
+
+echo "[Unit]
+Description=Wait for the Plymouth shutdown animation to finish
+DefaultDependencies=no
+Before=systemd-poweroff.service systemd-reboot.service systemd-halt.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sleep 11
+
+[Install]
+WantedBy=plymouth-poweroff.service plymouth-reboot.service plymouth-halt.service" | sudo tee /etc/systemd/system/plymouth-wait-for-shutdown-animation.service
+sudo systemctl enable plymouth-wait-for-shutdown-animation.service
+
+sudo sed -i '/^FILES=/ s#\(.*\))#\1/etc/systemd/system/plymouth-wait-for-boot-animation.service)#' /etc/mkinitcpio.conf
+sudo sed -i '/^FILES=/ s#\(.*\))#\1 /etc/systemd/system/plymouth-wait-for-shutdown-animation.service )#' /etc/mkinitcpio.conf
+sudo mkinitcpio -P
+
 # sddm 主题
 sudo pacman -S --need --noconfirm sddm qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg 7zip
 7z x sddm/plana/Backgrounds/plana.7z.001 -osddm/plana/Backgrounds/

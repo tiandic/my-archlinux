@@ -63,6 +63,7 @@ while true ; do
     sleep 0.1
 done
 EOF
+sudo chmod +x /etc/systemd/system/plymouth-luks-unlock-fail-hint.sh
 
 sudo tee > /dev/null /etc/systemd/system/plymouth-luks-unlock-fail-hint.service << 'EOF'
 # /etc/systemd/system/plymouth-luks-unlock-fail-hint.service

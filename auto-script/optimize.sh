@@ -205,6 +205,7 @@ overload_tap_timeout = 300
 
 [main]
 leftmeta = overload(meta, macro(leftmeta+0))" | sudo tee /etc/keyd/default.conf
+sudo systemctl enable --now keyd.service
 
 # 全局中文
 echo "LANG=zh_CN.UTF-8" | sudo tee /etc/locale.conf

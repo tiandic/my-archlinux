@@ -162,26 +162,20 @@ cd ~/dotfiles
 
 back_config() {
   local name="$1"
-  [ -e "~/.config/${name}" ] && mv "~/.config/${name}" "~/.config/${name}.$(date +'%Y-%m-%d_%H:%M.%S').bak"
+  [ -e "~/.config/${name}" ] && mv "~/.config/${name}" "~/.config/.${name}.$(date +'%Y-%m-%d_%H:%M.%S').bak"
 }
-
-for n in "niri" "rofi" "waybar" "kitty" "nvim"; do
-  back_config "$n"
-done
-
-[ -e ~/.zshrc ] && mv ~/.zshrc "~/.zshrc.$(date +"%Y-%m-%d_%H:%M.%S").bak"
 
 yay -S --need --noconfirm td-fcitx5-rime-git
 sudo pacman -S --need --noconfirm stow zsh
 
-chsh -s /bin/zsh
+for n in "niri" "rofi" "waybar" "kitty" "nvim"; do
+  back_config "$n"
+  stow "$n"
+done
 
-stow kitty
-stow rofi
-stow nvim
+[ -e ~/.zshrc ] && mv ~/.zshrc "~/.zshrc.$(date +"%Y-%m-%d_%H:%M.%S").bak"
+chsh -s /bin/zsh
 stow zsh
-stow waybar
-stow niri
 stow fctix5-rime
 
 # firefox

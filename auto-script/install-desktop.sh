@@ -4,7 +4,7 @@ set -euo pipefail
 sudo pacman -Syu --noconfirm --needed
 
 # WM
-sudo pacman -S --noconfirm --needed niri qt6-multimedia-ffmpeg xwayland-satellite xdg-desktop-portal-gtk kitty
+sudo pacman -S --noconfirm --needed niri qt6-multimedia-ffmpeg xwayland-satellite xdg-desktop-portal-gtk kitty brightnessctl
 
 niri-session &
 

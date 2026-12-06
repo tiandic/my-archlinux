@@ -234,6 +234,8 @@ sudo systemd-tmpfiles --create
 # 主机名
 sudo hostnamectl set-hostname archlinux
 
-# 关闭 BootNext
+# 关闭 BootNext, 并让grub自动检测电脑上安装的其他操作系统
+sudo pacman -S --needed --noconfirm os-prober
 echo 'GRUB_DISABLE_BOOTNEXT=true' | sudo tee -a /etc/default/grub
+sudo sed -i 's/#GRUB_DISABLE_OS_PROBER=false/GRUB_DISABLE_OS_PROBER=false/' /etc/default/grub
 sudo grub-mkconfig -o /boot/grub/grub.cfg

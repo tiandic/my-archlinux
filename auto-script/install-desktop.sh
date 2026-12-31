@@ -190,6 +190,9 @@ echo 'spawn-at-startup "awww-daemon"' >>~/.config/niri/config.kdl
 # 面板
 sudo pacman -S --noconfirm --needed waybar
 
+# 点击 waybar 的音量图标弹出的GUI音量控制面板
+sudo pacman -S --noconfirm --needed pavucontrol
+
 # 应用启动器
 sudo pacman -S --noconfirm --needed rofi-wayland
 # 替换默认的启动器
